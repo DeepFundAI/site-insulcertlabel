@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <title>InsulCertLabel Local v1.0.1 — US FTC 16 CFR Part 460 R-Value Prepress Workbench</title>
+  <meta name="description" content="100% browser-local US FTC 16 CFR Part 460 prepress studio: loose-fill R-13 to R-49 bag coverage charts, 12pt boxed FTC Fact Sheets, Sec. 460.14 static HTML, and 4x6 IECC attic certification cards as native DeviceCMYK PDF &amp; SVG.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://insulcertlabel.deepfundai.com/">
+  <link rel="manifest" href="./manifest.json">
+  <meta property="og:title" content="InsulCertLabel Local v1.0.1 — US FTC 16 CFR Part 460 Prepress">
+  <meta property="og:description" content="Zero-upload browser-local US FTC 16 CFR Part 460 prepress: loose-fill R-13 to R-49 coverage charts, &gt;=12pt boxed Fact Sheets + Sec. 460.14 HTML, and 4x6 IECC attic certification cards.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://insulcertlabel.deepfundai.com/">
+  <meta property="og:image" content="https://insulcertlabel.deepfundai.com/assets/og-insulcertlabel.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="InsulCertLabel Local v1.0.1 — US FTC 16 CFR Part 460 Prepress">
+  <meta name="twitter:description" content="Zero-upload US FTC 16 CFR Part 460 bag coverage charts, &gt;=12pt boxed Fact Sheets, Sec. 460.14 HTML &amp; 4x6 IECC attic certification cards in native DeviceCMYK.">
+  <meta name="twitter:image" content="https://insulcertlabel.deepfundai.com/assets/og-insulcertlabel.png">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body id="top">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <span class="brand-mark">16 CFR 460</span>
+        <div>
+          <span class="brand-title">InsulCertLabel Local v1.0.1</span>
+          <span class="brand-sub">US FTC 16 CFR Part 460 Bag Labels, 12pt Fact Sheets &amp; 4x6 IECC Attic Cards — 100% Browser-Local DeviceCMYK</span>
+        </div>
+      </div>
+      <nav class="nav-pills" aria-label="Primary">
+        <a class="nav-pill active" href="./">460 Workbench</a>
+        <a class="nav-pill" href="./batch-csv/">Batch CSV (100 Rows)</a>
+        <a class="nav-pill" href="./ftc-460-guide/">FTC 460 Guide</a>
+        <a class="nav-pill" href="#about-modal">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <div class="disclosure-strip">Independent Offline Prepress Tool (Free Local Preview · salesEnabled: false) · Not affiliated with, endorsed by, or approved by the U.S. FTC, ICC/IECC, or ASTM. Performs 16 CFR Part 460 layout &amp; mass-conservation checks only — does NOT replace ASTM C518 / C177 / C687 lab testing or local IECC code inspection.</div>
+
+    <section class="kpi-strip" aria-label="Live Compliance Metrics">
+      <div class="kpi-card"><div class="kpi-label">Compliance Gate</div><div class="kpi-val" id="kpi-gate">READY</div></div>
+      <div class="kpi-card"><div class="kpi-label">Active Deliverable</div><div class="kpi-val" id="kpi-mode">&sect;460.12 Bag Label</div></div>
+      <div class="kpi-card"><div class="kpi-label">Physics / Bag Sufficiency</div><div class="kpi-val" id="kpi-physics">6 Tiers &middot; &lt;=1.5%</div></div>
+      <div class="kpi-card"><div class="kpi-label">Typography / Color Space</div><div class="kpi-val" id="kpi-font">100% Tz &middot; DeviceCMYK</div></div>
+    </section>
+
+    <div class="mode-bar" role="tablist" aria-label="Deliverable Mode">
+      <button type="button" class="mode-btn active" data-mode="bag_label" role="tab" aria-selected="true">1. &sect;460.12 Bag Label</button>
+      <button type="button" class="mode-btn" data-mode="fact_sheet" role="tab" aria-selected="false">2. &sect;460.13 12pt Fact Sheet</button>
+      <button type="button" class="mode-btn" data-mode="attic_card" role="tab" aria-selected="false">3. &sect;460.17 Attic Card &amp; Receipt</button>
+    </div>
+
+    <div class="workbench">
+      <div class="col">
+        <section class="card">
+          <h2>1. Presets, Insulation Form &amp; Manufacturer Identity</h2>
+          <div class="preset-bar mb-10">
+            <button type="button" class="btn accent btn-sm" data-preset="loose_fill_cellulose">Loose-Fill Cellulose</button>
+            <button type="button" class="btn accent btn-sm" data-preset="r19_fiberglass_batt">R-19 Fiberglass Batts</button>
+            <button type="button" class="btn accent btn-sm" data-preset="reflective_foil_barrier">Reflective Foil (3-Dir)</button>
+            <button type="button" class="btn accent btn-sm" data-preset="attic_cert_multi_zone">4x6 Attic Card (Multi-Zone)</button>
+            <label class="btn btn-sm" for="input-import-json">Import JSON<input id="input-import-json" type="file" accept=".json,application/json" class="hidden"></label>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="f-productForm">Material Form (&sect;460.12(b) / &sect;460.13)</label>
+              <select id="f-productForm">
+                <option value="loose_fill">Loose-Fill (Cellulose / Fiberglass / Mineral Wool)</option>
+                <option value="batts_blankets">Batts &amp; Blankets</option>
+                <option value="boardstock">Boardstock (EPS / XPS / Polyiso)</option>
+                <option value="reflective">Reflective Foil</option>
+                <option value="reflective_faced">Reflective-Faced Assembly</option>
+                <option value="air_duct">Air Duct Insulation</option>
+                <option value="foamed_in_place">Foamed-in-Place (Fact Sheet 3 1/2&quot;)</option>
+              </select>
+            </div>
+            <div class="field"><label for="f-insulationTypeDesc">Type &amp; Form Title (e.g. cellulose loose-fill)</label><input id="f-insulationTypeDesc" type="text"></div>
+            <div class="field"><label for="f-skuId">SKU / Bag Code</label><input id="f-skuId" type="text"></div>
+            <div class="field"><label for="f-productName">Product Name</label><input id="f-productName" type="text"></div>
+            <div class="field"><label for="f-manufacturerName">Manufacturer Name</label><input id="f-manufacturerName" type="text"></div>
+            <div class="field"><label for="f-logoText">Fact Sheet Monochrome Logo Text (Optional)</label><input id="f-logoText" type="text"></div>
+            <div class="field span-all"><label for="f-manufacturerAddress">Manufacturer Full Postal Address</label><input id="f-manufacturerAddress" type="text"></div>
+            <div class="field"><label for="f-bagWidthIn">Bag Label Trim Width (in)</label><input id="f-bagWidthIn" type="text"></div>
+            <div class="field"><label for="f-bagHeightIn">Bag Label Trim Height (in)</label><input id="f-bagHeightIn" type="text"></div>
+          </div>
+          <div class="check-row">
+            <label><input id="f-includeInstructions" type="checkbox" checked> Installation instructions included in package (&sect;460.12(d) vs (e))</label>
+          </div>
+        </section>
+
+        <section class="card" id="panel-loose-fill">
+          <h2>2. &sect;460.12(b)(2) Loose-Fill Coverage Chart (Mandatory R-13/19/22/30/38/49)</h2>
+          <div class="grid-3 mb-10">
+            <div class="field"><label for="f-bagNetWeightLb">Min Net Weight / Bag (lb)</label><input id="f-bagNetWeightLb" type="text"></div>
+            <div class="field"><label for="f-blowingMachine">Blowing Machine Model</label><input id="f-blowingMachine" type="text"></div>
+            <div class="field"><label for="f-machineSettings">Machine Settings (Gate / Air / Hose)</label><input id="f-machineSettings" type="text"></div>
+          </div>
+          <div class="preset-bar mb-8">
+            <button type="button" class="btn btn-sm primary" id="btn-add-tier">+ Add Custom R-Tier</button>
+            <span class="muted-txt m-0">Zero linear R/in multiplication; &lt;=1.5% weight-area conservation enforced.</span>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>R-Value</th><th>Min Settled (in)</th><th>Initial (in)</th><th>Max Area (sq ft)</th><th>Min Bags/1,000</th><th>Min lb/sq ft</th><th></th></tr></thead>
+              <tbody id="coverage-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card hidden" id="panel-standard-form">
+          <h2>2. &sect;460.12(b) Non-Loose-Fill Dimensions &amp; Statutory Disclosures</h2>
+          <div class="grid-3">
+            <div class="field"><label for="f-rValue">Marked R-Value</label><input id="f-rValue" type="text"></div>
+            <div class="field"><label for="f-thicknessIn">Nominal Thickness (in)</label><input id="f-thicknessIn" type="text"></div>
+            <div class="field"><label for="f-packageSqFt">Net Coverage Area (sq ft)</label><input id="f-packageSqFt" type="text"></div>
+            <div class="field"><label for="f-widthIn">Width (in)</label><input id="f-widthIn" type="text"></div>
+            <div class="field"><label for="f-lengthIn">Length (in)</label><input id="f-lengthIn" type="text"></div>
+            <div class="field"><label for="f-rValueAt35In">Foamed-in-Place R @ 3 1/2&quot;</label><input id="f-rValueAt35In" type="text"></div>
+          </div>
+          <div class="field mt-8"><label for="f-compressedWallDisclosure">&sect;460.13(f) R-19 Shallow Wall Cavity / Compression Disclosure</label><input id="f-compressedWallDisclosure" type="text"></div>
+          <div id="foam-extra-tiers-wrap" class="mt-10 hidden">
+            <div class="preset-bar mb-8">
+              <button type="button" class="btn btn-sm primary" id="btn-add-foam-tier">+ Add Additional Foam Thickness</button>
+              <span class="muted-txt m-0">Optional &sect;460.13(c)(1) thicknesses beyond mandatory 3-1/2&quot; (strictly rising R-value).</span>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead><tr><th>Thickness (in)</th><th>Marked R-Value</th><th></th></tr></thead>
+                <tbody id="foam-tiers-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="card hidden" id="panel-reflective">
+          <h2>2. &sect;460.12(b)(4)–(5) Reflective Heat-Flow Directions &amp; System Conditions</h2>
+          <div class="grid-3">
+            <div class="field"><label for="f-numSheets">Number of Foil Sheets</label><input id="f-numSheets" type="text"></div>
+            <div class="field"><label for="f-numAirSpaces">Number of Air Spaces</label><input id="f-numAirSpaces" type="text"></div>
+            <div class="field"><label for="f-airSpaceThicknessIn">Air Space Thickness (in)</label><input id="f-airSpaceThicknessIn" type="text"></div>
+            <div class="field"><label for="f-rHeatFlowUp">Heat Flow Up (R)</label><input id="f-rHeatFlowUp" type="text"></div>
+            <div class="field"><label for="f-rHeatFlowDown">Heat Flow Down (R)</label><input id="f-rHeatFlowDown" type="text"></div>
+            <div class="field"><label for="f-rHeatFlowHoriz">Heat Flow Horizontal (R)</label><input id="f-rHeatFlowHoriz" type="text"></div>
+          </div>
+          <div class="check-row">
+            <label><input id="f-singleDirectionOnly" type="checkbox"> Single-direction R-Value only (explicit qualification required)</label>
+            <label><input id="f-showSystemRValue" type="checkbox"> Show Reflective-Faced System R-Value (conditions required)</label>
+          </div>
+          <div class="grid-3 mt-8">
+            <div class="field"><label for="f-baseMaterialForm">Base Material (Reflective-Faced)</label><select id="f-baseMaterialForm"><option value="boardstock">Boardstock</option><option value="batts_blankets">Batts &amp; Blankets</option></select></div>
+            <div class="field"><label for="f-singleDirectionQualifier">Single-Direction Qualification</label><input id="f-singleDirectionQualifier" type="text"></div>
+            <div class="field"><label for="f-systemRValue">System R-Value</label><input id="f-systemRValue" type="text"></div>
+            <div class="field span-all"><label for="f-systemRConditions">Airspace &amp; Emittance Conditions to Achieve System R-Value</label><input id="f-systemRConditions" type="text"></div>
+          </div>
+        </section>
+
+        <section class="card" id="panel-contractor">
+          <h2>3. &sect;460.17 Contractor Receipt &amp; 4x6 IECC Attic Card (Isolated House Zones)</h2>
+          <div class="grid-2 mb-10">
+            <div class="field"><label for="f-installerName">Contractor / Installer Name</label><input id="f-installerName" type="text"></div>
+            <div class="field"><label for="f-installerLicense">Contractor License #</label><input id="f-installerLicense" type="text"></div>
+            <div class="field span-all"><label for="f-installerAddress">Contractor Address</label><input id="f-installerAddress" type="text"></div>
+            <div class="field"><label for="f-customerName">Customer / Builder Name</label><input id="f-customerName" type="text"></div>
+            <div class="field"><label for="f-jobAddress">Job-Site Property Address</label><input id="f-jobAddress" type="text"></div>
+            <div class="field"><label for="f-permitNumber">Permit # (Optional)</label><input id="f-permitNumber" type="text"></div>
+            <div class="field"><label for="f-climateZone">IECC Climate Zone</label><input id="f-climateZone" type="text"></div>
+            <div class="field"><label for="f-installDate">Installation Date (YYYY-MM-DD)</label><input id="f-installDate" type="text"></div>
+          </div>
+          <div class="preset-bar mb-8">
+            <button type="button" class="btn btn-sm primary" id="btn-add-zone">+ Add Isolated House Zone</button>
+            <span class="muted-txt m-0">&sect;460.17: Never sum areas or R-Values across zones; under-bagged zones hard-blocked.</span>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>Zone Location</th><th>Form</th><th>Type / Mfr / Product</th><th>Area (sq ft)</th><th>Marked R</th><th>Initial / Settled (in)</th><th>Bags / Max sq ft</th><th></th></tr></thead>
+              <tbody id="zones-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <div class="col">
+        <section class="card">
+          <h2>Live Compliance Audit &amp; Vector Prepress Preview</h2>
+          <div id="gate-box" class="gate-box ok">Checking 16 CFR Part 460 compliance...</div>
+          <div id="warn-box" class="warn-box hidden"></div>
+
+          <div class="tab-bar mt-12">
+            <button type="button" class="tab-btn active" data-tab="svg">Vector Prepress Preview</button>
+            <button type="button" class="tab-btn" data-tab="text">Statutory Copy / &sect;460.14 HTML</button>
+          </div>
+          <div id="tab-svg"><div class="svg-frame" id="preview-stage"></div></div>
+          <div id="tab-text" class="hidden"><pre class="code-pre" id="preview-text"></pre></div>
+
+          <div class="export-grid">
+            <button type="button" class="btn primary" id="btn-pdf-bag">Download &sect;460.12 Bag Label PDF</button>
+            <button type="button" class="btn primary" id="btn-pdf-factsheet">Download &sect;460.13 12pt Fact Sheet PDF</button>
+            <button type="button" class="btn accent" id="btn-html-factsheet">Download &sect;460.14 Static HTML</button>
+            <button type="button" class="btn accent" id="btn-pdf-attic-4x6">Download 4x6 IECC Attic Card PDF</button>
+            <button type="button" class="btn" id="btn-pdf-attic-2up">Download 2-Up Letter Attic PDF</button>
+            <button type="button" class="btn" id="btn-pdf-receipt">Download &sect;460.17 Receipt PDF</button>
+            <button type="button" class="btn" id="btn-svg-current">Download Active Vector SVG</button>
+            <button type="button" class="btn" id="btn-export-json">Export State JSON</button>
+          </div>
+          <div class="status-line" id="export-status">100% browser-local execution (CSP connect-src 'none'). Zero project data leaves your device.</div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer-bar">
+    <div><strong>InsulCertLabel Local v1.0.1</strong> &middot; 100% Browser-Local Zero-Upload DeviceCMYK Prepress &middot; <a href="#about-modal">About &amp; Copyright</a></div>
+    <div class="footer-copyright">&copy; 2026 DeepFundAI &middot; Original Work. All Rights Reserved. Unauthorized mirroring, scraping, or redistribution is prohibited.</div>
+    <div class="footer-disclaimer">Regulatory Boundary Notice: Performs US FTC 16 CFR Part 460 formatting and mass-conservation verification only. Not affiliated with the FTC, ICC/IECC, or ASTM. Does not replace ASTM C518 / C177 / C687 laboratory thermal testing or local IECC code inspection.</div>
+  </footer>
+
+  <div id="about-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="about-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="about-modal-title">About InsulCertLabel Local v1.0.1 &amp; Copyright</h2>
+        <a class="btn btn-sm" href="#top">Close</a>
+      </div>
+      <div class="modal-body">
+        <p><strong>&copy; 2026 DeepFundAI &middot; Original Work. All Rights Reserved.</strong> Unauthorized mirroring, scraping, or redistribution is prohibited.</p>
+        <p>InsulCertLabel Local runs 100% offline inside your browser (<span class="inline-code">CSP connect-src 'none'</span>, zero cookies, zero external libraries). Native DeviceCMYK PDFs enforce zero RGB, 100% Tz horizontal scaling, and strict &gt;=12.0 pt type on &sect;460.13(e) Fact Sheet boxed disclosures.</p>
+        <p>Independent prepress utility only — not affiliated with the U.S. FTC, ICC/IECC, or ASTM; does not replace ASTM thermal resistance testing or municipal IECC inspector approval.</p>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./js/app.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "InsulCertLabel Local v1.0.1",
+  "short_name": "InsulCertLabel",
+  "description": "100% browser-local US FTC 16 CFR Part 460 home insulation R-Value bag label, >=12pt boxed Fact Sheet, and 4x6 IECC attic certification card DeviceCMYK prepress engine.",
+  "author": "© 2026 DeepFundAI · Original Work. All Rights Reserved. Unauthorized mirroring, scraping, or redistribution is prohibited.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f294a",
+  "icons": [
+    {
+      "src": "./assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

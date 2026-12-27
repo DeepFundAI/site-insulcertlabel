@@ -1,0 +1,17 @@
+{
+  "appName": "InsulCertLabel Local",
+  "version": "1.0.1",
+  "workId": "insulcertlabel-local",
+  "salesEnabled": false,
+  "checkoutEnabled": false,
+  "proUnlocked": false,
+  "freeCsvRowLimit": 100,
+  "plannedPricingAnchor": "Creem $29 Brand Solo / $39 Contractor & OEM Batch (Inactive — Free Local Preview)",
+  "copyrightNotice": "© 2026 DeepFundAI · Original Work. All Rights Reserved. Unauthorized mirroring, scraping, or redistribution is prohibited.",
+  "standards": [
+    "US FTC 16 CFR Part 460 — Labeling and Advertising of Home Insulation (§460.12 Package Labels, §460.13 1-Page Fact Sheets with >=12pt Boxed Disclosure, §460.14 E-Commerce Proximity HTML, §460.16 New Home Sellers, §460.17 Installer Receipts)",
+    "16 CFR §1.98(d) (90 FR 5581) — FTC Act §5(m)(1)(A) Civil Penalty Baseline ($53,088 per violation)",
+    "IECC 4x6 in. Attic Insulation Certification Card (Single Card & US Letter 2-Up Cut Sheet) + Native DeviceCMYK Vector PDF/SVG & Offline RFC-4180 Batch CSV (<= 100 Rows)"
+  ],
+  "regulatoryBoundaryNotice": "Independent Offline Prepress Tool (Free Local Preview · salesEnabled: false) · Not affiliated with, endorsed by, certified by, or approved by the US Federal Trade Commission (FTC), ICC/IECC, ASTM, or any state/local building department. Performs 16 CFR Part 460 formatting and coverage-chart mass conservation math checks only — does NOT replace ASTM C518 / C177 / C687 third-party laboratory thermal resistance testing, local IECC building official field inspection, or qualified legal advice."
+}

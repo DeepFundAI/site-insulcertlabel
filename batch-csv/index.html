@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <title>Batch CSV (100 Rows) — InsulCertLabel Local v1.0.1</title>
+  <meta name="description" content="100% browser-local RFC-4180 Batch CSV validator &amp; multi-page DeviceCMYK PDF generator for US FTC 16 CFR Part 460 4x6 IECC attic certification cards and loose-fill bag coverage tables (up to 100 rows).">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://insulcertlabel.deepfundai.com/batch-csv/">
+  <meta property="og:title" content="Batch CSV (100 Rows) — InsulCertLabel Local v1.0.1">
+  <meta property="og:description" content="Zero-upload RFC-4180 Batch CSV validator &amp; multi-page DeviceCMYK PDF generator for 16 CFR Part 460 4x6 IECC attic cards and bag labels (up to 100 rows).">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://insulcertlabel.deepfundai.com/batch-csv/">
+  <meta property="og:image" content="https://insulcertlabel.deepfundai.com/assets/og-insulcertlabel.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Batch CSV (100 Rows) — InsulCertLabel Local v1.0.1">
+  <meta name="twitter:description" content="Zero-upload RFC-4180 Batch CSV validator &amp; multi-page DeviceCMYK PDF generator for 16 CFR Part 460 attic certification cards and bag coverage labels.">
+  <meta name="twitter:image" content="https://insulcertlabel.deepfundai.com/assets/og-insulcertlabel.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body id="top">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <span class="brand-mark">16 CFR 460</span>
+        <div>
+          <span class="brand-title">InsulCertLabel Local v1.0.1</span>
+          <span class="brand-sub">RFC-4180 Multi-Site 4x6 Attic Card &amp; Multi-SKU Bag Coverage Batch Builder (Up to 100 Rows)</span>
+        </div>
+      </div>
+      <nav class="nav-pills" aria-label="Primary">
+        <a class="nav-pill" href="../">460 Workbench</a>
+        <a class="nav-pill active" href="./">Batch CSV (100 Rows)</a>
+        <a class="nav-pill" href="../ftc-460-guide/">FTC 460 Guide</a>
+        <a class="nav-pill" href="#about-modal">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-wrap">
+    <div class="disclosure-strip">Independent Offline Batch Prepress Tool (Free Local Preview · salesEnabled: false) · Strictly &lt;=100 RFC-4180 rows client-side; rejects duplicate headers, extra columns, linear R/in claims, cross-zone sums, and under-bagged deficits.</div>
+
+    <section class="kpi-strip">
+      <div class="kpi-card"><div class="kpi-label">Batch Gate</div><div class="kpi-val" id="b-kpi-gate">READY</div></div>
+      <div class="kpi-card"><div class="kpi-label">Total Rows</div><div class="kpi-val" id="b-kpi-total">0</div></div>
+      <div class="kpi-card"><div class="kpi-label">Compliant Rows</div><div class="kpi-val ok" id="b-kpi-pass">0</div></div>
+      <div class="kpi-card"><div class="kpi-label">Blocked Rows</div><div class="kpi-val err" id="b-kpi-fail">0</div></div>
+    </section>
+
+    <section class="card mb-14">
+      <h2>1. Strict RFC-4180 CSV Input (Zero Silent Truncation · Hard &sect;460.12 / &sect;460.17 Gate)</h2>
+      <div class="preset-bar mb-10">
+        <label for="b-batchMode" class="muted-txt m-0 fw-700">Batch Mode:</label>
+        <select id="b-batchMode" class="btn btn-sm">
+          <option value="attic_cards">4x6 IECC Attic Cards (&sect;460.17)</option>
+          <option value="bag_labels">Bag Coverage Labels (&sect;460.12)</option>
+        </select>
+        <button type="button" class="btn accent btn-sm" id="btn-load-sample">Load Sample CSV</button>
+        <button type="button" class="btn btn-sm" id="btn-dl-template">Download CSV Template</button>
+        <label class="btn btn-sm" for="input-csv-file">Upload Local CSV<input id="input-csv-file" type="file" accept=".csv,text/csv" class="hidden"></label>
+        <button type="button" class="btn primary btn-sm" id="btn-export-batch-pdf">Export Multi-Page DeviceCMYK PDF</button>
+        <button type="button" class="btn btn-sm" id="btn-export-batch-2up">Export 2-Up Letter Cut Sheet</button>
+      </div>
+      <div class="field">
+        <label for="csv-textarea">CSV Content (max 100 data rows; zero external upload)</label>
+        <textarea id="csv-textarea" rows="9" spellcheck="false"></textarea>
+      </div>
+      <div id="batch-gate-box" class="gate-box ok mt-10">Ready.</div>
+      <div class="status-line" id="batch-status">100% browser-local RFC-4180 parser (zero SheetJS, CSP connect-src 'none').</div>
+    </section>
+
+    <section class="card">
+      <h2>2. Per-Row 16 CFR Part 460 Regulatory &amp; Physics Audit Table</h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th>#</th><th>Job / SKU</th><th>Mode / Form</th><th>R-Value / Zones</th><th>Physics / Bags</th><th>Status</th><th>Errors / Warnings</th></tr></thead>
+          <tbody id="batch-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-bar">
+    <div><strong>InsulCertLabel Local v1.0.1</strong> &middot; Offline Batch CSV Prepress Engine &middot; <a href="#about-modal">About &amp; Copyright</a></div>
+    <div class="footer-copyright">&copy; 2026 DeepFundAI &middot; Original Work. All Rights Reserved. Unauthorized mirroring, scraping, or redistribution is prohibited.</div>
+    <div class="footer-disclaimer">Regulatory Boundary Notice: Any row failing 16 CFR &sect;460.12 coverage-physics conservation, missing baseline R-13..R-49 tiers, linear R/in claims, or &sect;460.17 UNDER_BAGGED_DEFICIT blocks batch PDF export. Not affiliated with FTC, ICC/IECC, or ASTM.</div>
+  </footer>
+
+  <div id="about-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="about-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="about-modal-title">About InsulCertLabel Local v1.0.1 &amp; Copyright</h2>
+        <a class="btn btn-sm" href="#top">Close</a>
+      </div>
+      <div class="modal-body">
+        <p><strong>&copy; 2026 DeepFundAI &middot; Original Work. All Rights Reserved.</strong> Unauthorized mirroring, scraping, or redistribution is prohibited.</p>
+        <p>Offline RFC-4180 batch validator and DeviceCMYK PDF generator for US FTC 16 CFR Part 460. Zero cloud uploads, zero cookies, strict <span class="inline-code">connect-src 'none'</span>.</p>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="../js/batch-app.mjs"></script>
+</body>
+</html>
